@@ -1,0 +1,28 @@
+name: Lean Action CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # Installs Lean, fetches the Mathlib cache and runs `lake build`.
+      - uses: leanprover/lean-action@v1
+      # grep exits with 1 if nothing is found, with 0 if a word is found and with 2 on an error.
+      - name: No sorry, admit or axiom
+        run: |
+          status=0
+          grep -rnwE "sorry|admit|axiom" --include="*.lean" ZinbielGradings ZinbielGradings.lean Audit.lean || status=$?
+          test "$status" -eq 1
+      # A new axiom, or sorryAx, in any result changes the output of Audit.lean.
+      - name: Audit of the axioms
+        run: |
+          lake env lean Audit.lean > "$RUNNER_TEMP/audit.txt"
+          diff axioms_audit.txt "$RUNNER_TEMP/audit.txt"
