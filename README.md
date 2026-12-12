@@ -1,5 +1,7 @@
 # ZinbielGradings
 
+[![Build and audit](https://github.com/nauryzbayuzakbaev/ZinbielGradings/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/nauryzbayuzakbaev/ZinbielGradings/actions/workflows/lean_action_ci.yml)
+
 A Lean 4 / Mathlib formalization of the classification of gradings by abelian groups on null-filiform and filiform
 Zinbiel algebras and superalgebras.
 
